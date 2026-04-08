@@ -58,8 +58,14 @@ public class GlobalModelAttributes {
 
         if(!currentUrl.contains(TypeSystem.ADMIN_URL)){
             List<Banner> bannerSlider = bannerService.findByPageNameAndType(currentUrl, BannerType.SLIDER);
+            if (bannerSlider == null) {
+                bannerSlider = new ArrayList<>();
+            }
             model.addAttribute("bannerSlider", bannerSlider);
             List<Banner> bannerNormal = bannerService.findByPageNameAndType(currentUrl, BannerType.NORMAL);
+            if (bannerNormal == null) {
+                bannerNormal = new ArrayList<>();
+            }
             model.addAttribute("bannerNormal", bannerNormal);
         }
         if (principal instanceof OAuth2User oauthUser) {

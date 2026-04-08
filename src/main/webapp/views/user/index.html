@@ -9,7 +9,7 @@
 <div class="section-bottom-menu"></div>
 
 
-<div th:if="${bannerSlider.size() > 0}" id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+<div th:if="${#lists.size(bannerSlider) > 0}" id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
     <div class="carousel-indicators">
         <button th:each="b, stat : ${bannerSlider}" type="button"
                 data-bs-target="#carouselExampleIndicators"
@@ -194,9 +194,9 @@
         </article>
     </div>
 
-    <div class="text-center my-4">
+    <div class="text-center my-4" th:if="${danhMucSp != null}">
         <a id="link-xem-them-sp" th:href="'/category/'+${danhMucSp.slug}" class="btn btn-link-secondary btn-outline-secondary">
-            👉Xem thêm sản phẩm <span th:if="${danhMucSp != null}" th:text="${danhMucSp.name}" id="tencate"></span>
+            👉Xem thêm sản phẩm <span th:text="${danhMucSp.name}" id="tencate"></span>
         </a>
     </div>
     <div class="banner-normal"></div>
@@ -208,7 +208,7 @@
         Tin tức - Bài Viết
     </div>
     <div class="row">
-        <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+        <div class="col-lg-6 col-md-6 col-sm-12 col-12" th:if="${lastBlog != null}">
             <a th:href="@{blog/{slug}(slug=${lastBlog.slug})}"><img th:src="${lastBlog.imageBanner}" class="img-blog-last-index" alt="Bài viết mới nhất" loading="lazy" decoding="async"></a>
             <a th:href="@{blog/{slug}(slug=${lastBlog.slug})}" class="title-last-blog-index" th:text="${lastBlog.title}"></a>
             <div class="d-flex">
