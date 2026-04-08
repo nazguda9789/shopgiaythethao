@@ -34,14 +34,16 @@ public class HomeController {
         Page<ProductView> productViewPage = productService.getSanPhamBanChay();
 
         List<Category> parentCategory = (List<Category>) model.getAttribute("categories");
+        if (parentCategory == null) {
+            parentCategory = new ArrayList<>();
+        }
 
-        if(parentCategory.size() > 0){
+        if (!parentCategory.isEmpty()) {
             Long id = parentCategory.get(0).getId();
             Page<ProductView> productByCategory = productService.getProductByCategory(id);
             model.addAttribute("sanPhamDanhMuc", productByCategory.getContent());
             model.addAttribute("danhMucSp", parentCategory.get(0));
-        }
-        else{
+        } else {
             model.addAttribute("sanPhamDanhMuc", new ArrayList<ProductView>());
         }
 

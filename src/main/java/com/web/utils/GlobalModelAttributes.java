@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.ui.Model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @ControllerAdvice
@@ -49,6 +50,9 @@ public class GlobalModelAttributes {
     @ModelAttribute
     public void addGlobalAttributes(Model model, HttpServletRequest request, @AuthenticationPrincipal Object principal, HttpSession session) {
         List<Category> listParents = categoryService.getParentCategoriesUser();
+        if (listParents == null) {
+            listParents = new ArrayList<>();
+        }
         model.addAttribute("categories", listParents);
         String currentUrl = request.getRequestURI();
 
